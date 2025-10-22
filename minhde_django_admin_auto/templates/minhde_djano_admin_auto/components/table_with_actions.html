@@ -1,0 +1,65 @@
+<!-- minhde_django_admin_auto/templates/minhde_django_admin_auto/components/table_with_actions.html -->
+{% if components.table %}
+<form method="post">{% csrf_token %}
+    {% if components.actions %}
+    <div class="flex items-center gap-2 mb-3">
+        <select name="action" class="border px-2 py-1 rounded">
+            <option value="">-- Chọn hành động --</option>
+            {% for a in components.actions %}
+                <option value="{{ a.name }}">{{ a.label }}</option>
+            {% endfor %}
+        </select>
+        <button class="btn-primary px-3 py-1">Thực hiện</button>
+    </div>
+    {% endif %}
+
+    <div class="admin-card">
+        {% if components.search %}
+            {% include components.search.template %}
+        {% endif %}
+
+        {% if components.filter.fields %}
+            {% include components.filter.template %}
+        {% endif %}
+
+        <table class="w-full table-auto">
+            <thead>
+                <tr>
+                    {% if components.actions %}
+                    <th class="px-2 py-1 w-8">
+                        <input id="select-all" type="checkbox" />
+                    </th>
+                    {% endif %}
+                    {% for h in components.table.headers %}
+                        <th class="px-3 py-2">{{ h }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in components.table.rows %}
+                    <tr>
+                        {% if components.actions %}
+                        <td class="text-center">
+                            <input type="checkbox" name="selected_ids" value="{{ row.pk }}" />
+                        </td>
+                        {% endif %}
+                        {% for c in row.cols %}
+                            <td class="px-3 py-2">{{ c|safe }}</td>
+                        {% endfor %}
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="{{ components.table.headers|length|add:1 }}" class="text-center py-4 text-gray-500">
+                            Không có dữ liệu
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if components.table.pagination %}
+            {% include components.pagination_template %}
+        {% endif %}
+    </div>
+</form>
+{% endif %}

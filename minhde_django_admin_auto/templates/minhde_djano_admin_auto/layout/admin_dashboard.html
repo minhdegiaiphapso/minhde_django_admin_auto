@@ -1,0 +1,54 @@
+<!-- minhde_django_admin_auto/templates/minhde_django_admin_auto/layout/admin_dashboard.html -->
+{% extends "minhde_django_admin_auto/layout/base.html" %}
+
+{% block content %}
+<div class="admin-dashboard">
+    <h1 class="text-2xl font-bold mb-6">{{ page_title }}</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for page in admin_pages %}
+        <div class="admin-card p-6 hover:shadow-lg transition-shadow">
+            <div class="flex items-center mb-4">
+                <span class="text-2xl mr-3">{{ page.ui.icon|default:"📊" }}</span>
+                <h3 class="text-lg font-semibold">{{ page.verbose_name }}</h3>
+            </div>
+
+            <p class="text-gray-600 text-sm mb-4">
+                {% if page.model %}
+                Model: {{ page.model }}
+                {% else %}
+                Data Source: Custom
+                {% endif %}
+            </p>
+
+            <div class="flex flex-wrap gap-2 mb-4">
+                {% if page.features.search %}
+                <span class="badge badge-info">Tìm kiếm</span>
+                {% endif %}
+                {% if page.features.filters %}
+                <span class="badge badge-info">Lọc</span>
+                {% endif %}
+                {% if page.features.actions %}
+                <span class="badge badge-info">Hành động</span>
+                {% endif %}
+                {% if page.features.pagination %}
+                <span class="badge badge-info">Phân trang</span>
+                {% endif %}
+            </div>
+
+            <a href="{% url 'minhde_admin_auto:admin_' %}{{ page.name }}/"
+               class="btn-primary inline-block w-full text-center">
+                Truy cập
+            </a>
+        </div>
+        {% empty %}
+        <div class="col-span-full text-center py-8">
+            <p class="text-gray-500">Không có trang admin nào được cấu hình.</p>
+            <p class="text-sm text-gray-400 mt-2">
+                Thêm file JSON vào thư mục config/minhde_admin_auto/ để bắt đầu.
+            </p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

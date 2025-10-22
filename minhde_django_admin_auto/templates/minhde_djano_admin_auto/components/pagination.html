@@ -1,0 +1,24 @@
+<!-- minhde_django_admin_auto/templates/minhde_django_admin_auto/components/pagination.html -->
+{% if components.table.pagination %}
+<div class="mt-3 flex items-center justify-between">
+    <div class="text-sm text-gray-600">
+        Trang {{ components.table.pagination.current_page }} / {{ components.table.pagination.total_pages }}
+    </div>
+
+    <div class="flex items-center gap-2">
+        {% if components.table.pagination.has_previous %}
+            <a href="?page={{ components.table.pagination.previous_page }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}"
+               class="px-3 py-1 border rounded hover:bg-gray-50">
+                &laquo; Trước
+            </a>
+        {% endif %}
+
+        {% if components.table.pagination.has_next %}
+            <a href="?page={{ components.table.pagination.next_page }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}"
+               class="px-3 py-1 border rounded hover:bg-gray-50">
+                Sau &raquo;
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% endif %}

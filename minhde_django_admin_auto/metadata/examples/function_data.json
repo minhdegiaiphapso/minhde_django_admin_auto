@@ -1,0 +1,25 @@
+{
+  "name": "function_data",
+  "verbose_name": "Dữ liệu từ Function",
+
+  "data_source": {
+    "type": "function",
+    "function": "myapp.analytics.get_sales_report",
+    "fields": ["period", "revenue", "orders", "customers", "conversion_rate"]
+  },
+
+  "templates": {
+    "base": "minhde_django_admin_auto/layout/base.html",
+    "table": "minhde_django_admin_auto/components/table.html",
+    "search": "minhde_django_admin_auto/components/search.html",
+    "filter": "minhde_django_admin_auto/components/filter.html",
+    "pagination": "minhde_django_admin_auto/components/pagination.html"
+  },
+
+  "table": {
+    "field_formats": {
+      "revenue": "money",
+      "conversion_rate": "percentage"
+    }
+  }
+}

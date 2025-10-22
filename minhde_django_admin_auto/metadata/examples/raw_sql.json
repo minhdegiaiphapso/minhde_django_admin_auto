@@ -1,0 +1,25 @@
+{
+  "name": "raw_sql",
+  "verbose_name": "Báo cáo SQL",
+
+  "data_source": {
+    "type": "raw_sql",
+    "query": "SELECT o.id, c.name as customer_name, COUNT(oi.id) as item_count, SUM(oi.quantity * oi.price) as total_amount, AVG(oi.price) as avg_price FROM orders_order o JOIN orders_customer c ON o.customer_id = c.id JOIN orders_orderitem oi ON o.id = oi.order_id WHERE o.status = 'completed' GROUP BY o.id, c.name HAVING SUM(oi.quantity * oi.price) > 1000000 ORDER BY total_amount DESC",
+    "fields": ["id", "customer_name", "item_count", "total_amount", "avg_price"]
+  },
+
+  "templates": {
+    "base": "minhde_django_admin_auto/layout/base.html",
+    "table": "minhde_django_admin_auto/components/table.html",
+    "search": "minhde_django_admin_auto/components/search.html",
+    "filter": "minhde_django_admin_auto/components/filter.html",
+    "pagination": "minhde_django_admin_auto/components/pagination.html"
+  },
+
+  "table": {
+    "field_formats": {
+      "total_amount": "money",
+      "avg_price": "money"
+    }
+  }
+}

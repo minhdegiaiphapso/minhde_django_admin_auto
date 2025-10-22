@@ -1,0 +1,47 @@
+<!-- minhde_django_admin_auto/templates/minhde_django_admin_auto/components/table.html -->
+{% if components.table %}
+<div class="admin-card">
+    {% block table_header %}
+    {% if components.search %}
+        {% include components.search.template %}
+    {% endif %}
+
+    {% if components.filter.fields %}
+        {% include components.filter.template %}
+    {% endif %}
+    {% endblock %}
+
+    {% block table_content %}
+    <table class="w-full table-auto border-collapse {% block table_class %}{% endblock %}">
+        <thead class="bg-gray-100">
+            <tr>
+                {% for h in components.table.headers %}
+                    <th class="px-3 py-2 text-left {% block header_cell_class %}{% endblock %}">{{ h }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in components.table.rows %}
+                <tr class="border-b hover:bg-gray-50 {% block row_class %}{% endblock %}">
+                    {% for c in row.cols %}
+                        <td class="px-3 py-2 {% block cell_class %}{% endblock %}">{{ c|safe }}</td>
+                    {% endfor %}
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="{{ components.table.headers|length }}" class="text-center py-4 text-gray-500 {% block empty_class %}{% endblock %}">
+                        {% block empty_message %}Không có dữ liệu{% endblock %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endblock %}
+
+    {% block table_footer %}
+    {% if components.table.pagination %}
+        {% include components.pagination_template %}
+    {% endif %}
+    {% endblock %}
+</div>
+{% endif %}

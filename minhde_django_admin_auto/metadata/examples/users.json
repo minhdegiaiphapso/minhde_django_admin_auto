@@ -1,0 +1,72 @@
+{
+  "name": "users",
+  "verbose_name": "Quản lý Người dùng",
+  "model": "auth.User",
+  "permissions": ["auth.view_user"],
+
+  "templates": {
+    "base": "minhde_django_admin_auto/layout/base.html",
+    "table": "minhde_django_admin_auto/components/table_with_actions.html",
+    "search": "minhde_django_admin_auto/components/search.html",
+    "filter": "minhde_django_admin_auto/components/filter.html",
+    "pagination": "minhde_django_admin_auto/components/pagination.html"
+  },
+
+  "table": {
+    "fields": ["username", "email", "first_name", "last_name", "is_active", "date_joined", "last_login"],
+    "field_formats": {
+      "date_joined": "datetime",
+      "last_login": "datetime",
+      "is_active": "boolean"
+    },
+    "headers": {
+      "username": "Tên đăng nhập",
+      "email": "Email",
+      "first_name": "Họ",
+      "last_name": "Tên",
+      "is_active": "Kích hoạt",
+      "date_joined": "Ngày tham gia",
+      "last_login": "Đăng nhập cuối"
+    }
+  },
+
+  "features": {
+    "search": true,
+    "filters": true,
+    "actions": true,
+    "pagination": true
+  },
+
+  "search": {
+    "fields": ["username", "email", "first_name", "last_name"]
+  },
+
+  "filters": {
+    "is_active": [true, false],
+    "is_staff": [true, false]
+  },
+
+  "actions": [
+    {
+      "name": "activate_users",
+      "label": "Kích hoạt",
+      "permission": "auth.change_user",
+      "type": "update_field",
+      "field": "is_active",
+      "value": true
+    },
+    {
+      "name": "deactivate_users",
+      "label": "Vô hiệu hóa",
+      "permission": "auth.change_user",
+      "type": "update_field",
+      "field": "is_active",
+      "value": false
+    }
+  ],
+
+  "ui": {
+    "icon": "👥",
+    "color": "green"
+  }
+}

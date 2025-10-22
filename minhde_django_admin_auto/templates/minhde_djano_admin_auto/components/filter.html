@@ -1,0 +1,23 @@
+<!-- minhde_django_admin_auto/templates/minhde_django_admin_auto/components/filter.html -->
+{% if components.filter.fields %}
+<form method="get" class="mb-3 flex gap-2 items-center flex-wrap">
+    {% for fname, opts in components.filter.fields.items %}
+        <select name="{{ fname }}" class="border px-2 py-1 rounded">
+            <option value="">-- {{ fname|capfirst }} --</option>
+            {% for opt in opts %}
+                <option value="{{ opt }}"
+                    {% if components.filter.selected|get_item:fname == opt %}selected{% endif %}>
+                    {{ opt }}
+                </option>
+            {% endfor %}
+        </select>
+    {% endfor %}
+    <button class="px-3 py-1 btn-primary">Lọc</button>
+
+    {% for key, value in request.GET.items %}
+        {% if key not in components.filter.fields.keys and key != 'page' %}
+            <input type="hidden" name="{{ key }}" value="{{ value }}">
+        {% endif %}
+    {% endfor %}
+</form>
+{% endif %}

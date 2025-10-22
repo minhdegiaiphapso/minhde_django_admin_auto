@@ -1,0 +1,91 @@
+<!-- minhde_django_admin_auto/templates/minhde_django_admin_auto/layout/base.html -->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block page_title %}{{ page_title|default:'Minhde Admin Auto' }}{% endblock %}</title>
+  {% load static %}
+
+  <!-- Default CSS -->
+  <link rel="stylesheet" href="{% static 'minhde_django_admin_auto/css/admin_auto.css' %}">
+
+  <!-- Custom CSS block -->
+  {% block extra_css %}{% endblock %}
+
+  <!-- Extra head content -->
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="admin-layout {% block body_class %}{% endblock %}">
+  {% block header %}
+  <header class="admin-header">
+    <div class="container mx-auto">
+      <h1>{% block header_title %}{{ page_title }}{% endblock %}</h1>
+      <nav class="admin-nav">
+        <a href="{% url 'minhde_admin_auto:admin_dashboard' %}" class="nav-link">Dashboard</a>
+        {% block extra_nav %}{% endblock %}
+      </nav>
+    </div>
+  </header>
+  {% endblock %}
+
+  <main class="admin-main container mx-auto p-4">
+    {% block messages %}
+    {% if messages %}
+    <div class="messages">
+      {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endblock %}
+
+    {% block content_wrapper %}
+    <div class="content-wrapper">
+      {% block content %}{% endblock %}
+    </div>
+    {% endblock %}
+  </main>
+
+  {% block footer %}
+  <footer class="admin-footer">
+    <div class="container mx-auto text-center py-4 text-gray-600">
+      &copy; 2024 Minhde Admin Auto Generator
+    </div>
+  </footer>
+  {% endblock %}
+
+  <!-- Default JS -->
+  <script>
+    // Basic JavaScript functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      // Select all checkbox
+      const selectAll = document.getElementById('select-all');
+      if (selectAll) {
+        selectAll.addEventListener('change', function(e) {
+          document.querySelectorAll('input[name="selected_ids"]').forEach(cb => {
+            cb.checked = e.target.checked;
+          });
+        });
+      }
+
+      // Confirm action
+      const actionForm = document.querySelector('form[method="post"]');
+      if (actionForm) {
+        actionForm.addEventListener('submit', function(e) {
+          const actionSelect = this.querySelector('select[name="action"]');
+          const selectedCheckboxes = this.querySelectorAll('input[name="selected_ids"]:checked');
+
+          if (actionSelect && actionSelect.value && selectedCheckboxes.length === 0) {
+            e.preventDefault();
+            alert('Vui lòng chọn ít nhất một mục để thực hiện hành động.');
+          }
+        });
+      }
+    });
+  </script>
+
+  <!-- Custom JS block -->
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

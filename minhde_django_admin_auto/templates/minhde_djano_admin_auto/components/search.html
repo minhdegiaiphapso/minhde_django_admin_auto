@@ -1,0 +1,17 @@
+<!-- minhde_django_admin_auto/templates/minhde_django_admin_auto/components/search.html -->
+{% if components.search %}
+<form method="get" class="mb-3 flex items-center">
+    <input type="text"
+           name="search"
+           value="{{ components.search.value }}"
+           placeholder="{{ components.search.placeholder }}"
+           class="border px-3 py-2 rounded w-64" />
+    <button class="px-3 py-2 ml-2 btn-primary">Tìm</button>
+
+    {% for key, value in request.GET.items %}
+        {% if key != 'search' and key != 'page' %}
+            <input type="hidden" name="{{ key }}" value="{{ value }}">
+        {% endif %}
+    {% endfor %}
+</form>
+{% endif %}

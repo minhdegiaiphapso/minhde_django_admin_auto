@@ -1,0 +1,72 @@
+{
+  "name": "orders",
+  "verbose_name": "Quản lý Đơn hàng",
+  "model": "orders.Order",
+  "permissions": ["orders.view_order"],
+
+  "templates": {
+    "base": "minhde_django_admin_auto/layout/base.html",
+    "table": "minhde_django_admin_auto/components/table_with_actions.html",
+    "search": "minhde_django_admin_auto/components/search.html",
+    "filter": "minhde_django_admin_auto/components/filter.html",
+    "pagination": "minhde_django_admin_auto/components/pagination.html"
+  },
+
+  "table": {
+    "fields": ["id", "customer_name", "customer_email", "total_amount", "status", "created_at"],
+    "field_formats": {
+      "total_amount": "money",
+      "created_at": "datetime",
+      "status": "status"
+    },
+    "headers": {
+      "id": "Mã",
+      "customer_name": "Khách hàng",
+      "customer_email": "Email",
+      "total_amount": "Tổng tiền",
+      "status": "Trạng thái",
+      "created_at": "Ngày tạo"
+    }
+  },
+
+  "features": {
+    "search": true,
+    "filters": true,
+    "actions": true,
+    "pagination": true,
+    "export": true
+  },
+
+  "search": {
+    "fields": ["customer_name", "customer_email", "id"],
+    "placeholder": "Tìm theo tên, email hoặc mã đơn hàng..."
+  },
+
+  "filters": {
+    "status": ["pending", "processing", "completed", "cancelled"],
+    "payment_status": ["pending", "paid", "failed"]
+  },
+
+  "actions": [
+    {
+      "name": "mark_completed",
+      "label": "Đánh dấu hoàn thành",
+      "permission": "orders.change_order",
+      "type": "update_field",
+      "field": "status",
+      "value": "completed"
+    },
+    {
+      "name": "export_selected",
+      "label": "Xuất Excel",
+      "permission": "orders.view_order",
+      "type": "export",
+      "format": "excel"
+    }
+  ],
+
+  "ui": {
+    "icon": "📦",
+    "color": "blue"
+  }
+}

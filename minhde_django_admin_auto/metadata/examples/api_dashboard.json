@@ -1,0 +1,38 @@
+{
+  "name": "api_dashboard",
+  "verbose_name": "Dashboard API",
+
+  "data_source": {
+    "type": "api",
+    "url": "https://api.example.com/analytics/dashboard",
+    "method": "GET",
+    "headers": {
+      "Authorization": "Bearer {{API_TOKEN}}"
+    },
+    "data_path": "data.metrics",
+    "fields": ["metric_name", "current_value", "previous_value", "growth_rate", "trend"]
+  },
+
+  "templates": {
+    "base": "minhde_django_admin_auto/layout/base.html",
+    "table": "minhde_django_admin_auto/components/table.html",
+    "search": "minhde_django_admin_auto/components/search.html",
+    "filter": "minhde_django_admin_auto/components/filter.html",
+    "pagination": "minhde_django_admin_auto/components/pagination.html"
+  },
+
+  "table": {
+    "field_formats": {
+      "current_value": "money",
+      "previous_value": "money",
+      "growth_rate": "percentage"
+    }
+  },
+
+  "features": {
+    "search": false,
+    "filters": false,
+    "actions": false,
+    "pagination": false
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "complex_orders",
+  "verbose_name": "Báo cáo Đơn hàng Phức tạp",
+
+  "data_source": {
+    "type": "queryset",
+    "model": "orders.Order",
+    "annotations": {
+      "total_items": {"type": "count", "field": "items"},
+      "avg_item_price": {"type": "avg", "field": "items__price"}
+    },
+    "select_related": ["customer", "payment"],
+    "prefetch_related": ["items", "items__product"],
+    "filters": [
+      {"status__in": ["completed", "processing"]},
+      {"created_at__gte": "2024-01-01"}
+    ],
+    "ordering": ["-created_at", "customer__name"],
+    "values": ["id", "customer__name", "customer__email", "total_amount", "status", "created_at", "total_items", "avg_item_price"]
+  },
+
+  "templates": {
+    "base": "minhde_django_admin_auto/layout/base.html",
+    "table": "minhde_django_admin_auto/components/table.html",
+    "search": "minhde_django_admin_auto/components/search.html",
+    "filter": "minhde_django_admin_auto/components/filter.html",
+    "pagination": "minhde_django_admin_auto/components/pagination.html"
+  },
+
+  "table": {
+    "fields": ["id", "customer__name", "customer__email", "total_amount", "total_items", "avg_item_price", "status", "created_at"],
+    "field_formats": {
+      "total_amount": "money",
+      "avg_item_price": "money",
+      "created_at": "datetime",
+      "status": "status"
+    }
+  }
+}

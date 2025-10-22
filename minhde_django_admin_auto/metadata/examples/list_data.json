@@ -1,0 +1,28 @@
+{
+  "name": "list_data",
+  "verbose_name": "Dữ liệu từ List",
+
+  "data_source": {
+    "type": "list",
+    "data": [
+      {"id": 1, "name": "Sản phẩm A", "category": "Điện tử", "price": 1000000, "stock": 50},
+      {"id": 2, "name": "Sản phẩm B", "category": "Gia dụng", "price": 500000, "stock": 25},
+      {"id": 3, "name": "Sản phẩm C", "category": "Điện tử", "price": 2500000, "stock": 10}
+    ],
+    "fields": ["id", "name", "category", "price", "stock"]
+  },
+
+  "templates": {
+    "base": "minhde_django_admin_auto/layout/base.html",
+    "table": "minhde_django_admin_auto/components/table.html",
+    "search": "minhde_django_admin_auto/components/search.html",
+    "filter": "minhde_django_admin_auto/components/filter.html",
+    "pagination": "minhde_django_admin_auto/components/pagination.html"
+  },
+
+  "table": {
+    "field_formats": {
+      "price": "money"
+    }
+  }
+}
